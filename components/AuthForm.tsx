@@ -102,7 +102,7 @@ export default function AuthForm({ mode }: { mode: "login" | "register" }) {
   return (
     <div className="grid min-h-dvh lg:grid-cols-2">
       <aside className="hidden flex-col justify-between bg-navy p-12 text-white lg:flex">
-        <span className="text-2xl font-bold">Smart Elder Care</span>
+        <span className="text-2xl font-bold">Health Friend</span>
         <div>
           <h2 className="text-4xl font-bold leading-snug xl:text-5xl">
             ดูแลสุขภาพคนที่คุณรัก
