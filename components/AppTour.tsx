@@ -177,7 +177,10 @@ export default function AppTour() {
       ];
     }
 
-    if (path.startsWith("/elder/record") || path.startsWith("/elder/health-input")) {
+    if (
+      path.startsWith("/elder/record") ||
+      path.startsWith("/elder/health-input")
+    ) {
       return [
         {
           element: "#tour-elder-input-form",
@@ -202,25 +205,28 @@ export default function AppTour() {
       ];
     }
 
-    if (path.startsWith("/elder/appointments")) {
+    if (
+      path.startsWith("/elder/appointments") ||
+      path.startsWith("/caregiver/appointments")
+    ) {
       return [
         {
-          element: "#tour-appointment-list",
+          element: "#tour-appointment-add",
           popover: {
-            title: "1. ตารางนัดหมายแพทย์ที่กำลังจะถึง",
+            title: "1. เพิ่มนัดหมายแพทย์ใหม่",
             description:
-              "แสดงรายการวันนัดหมอ สถานที่พบแพทย์ และคำแนะนำก่อนไปพบแพทย์",
-            side: "bottom",
+              "กรอกหัวนัดหมาย วันที่ เวลา แผนก และสถานที่ จากนั้นกดปุ่มบันทึกนัดหมาย",
+            side: "right",
             align: "start",
           },
         },
         {
-          element: "#tour-appointment-add",
+          element: "#tour-appointment-list",
           popover: {
-            title: "2. เพิ่มนัดหมายแพทย์ใหม่",
+            title: "2. ตารางนัดหมายแพทย์",
             description:
-              "บันทึกวันนัด ชื่อหมอ/แผนก และชื่อโรงพยาบาล เพื่อตั้งเตือนความจำ",
-            side: "top",
+              "แสดงรายการนัดหมายทั้งหมด สามารถกดทำเครื่องหมายว่าเสร็จสิ้นหรือยกเลิกนัดได้",
+            side: "left",
             align: "start",
           },
         },
@@ -243,8 +249,7 @@ export default function AppTour() {
           element: "#tour-change-password",
           popover: {
             title: "2. เปลี่ยนรหัสผ่านเข้าใช้งาน",
-            description:
-              "ตั้งรหัสผ่านใหม่เพื่อความปลอดภัยของบัญชีผู้ใช้งาน",
+            description: "ตั้งรหัสผ่านใหม่เพื่อความปลอดภัยของบัญชีผู้ใช้งาน",
             side: "left",
             align: "start",
           },

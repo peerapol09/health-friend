@@ -4,8 +4,10 @@ import { useEffect, useState } from "react";
 import { CircleHelp, X } from "lucide-react";
 import type { Role } from "./Nav";
 
-// ข้อความแนะนำการใช้งานสั้นๆ 3-4 ขั้นตอน แยกตามบทบาท ปรับให้เหมาะกับทุกเพศทุกวัย
-const STEPS: Record<Role, { t: string; d: string }[]> = {
+export type TourRole = Role | "appointments";
+
+// ข้อความแนะนำการใช้งานสั้นๆ 3-4 ขั้นตอน แยกตามบทบาทและหน้าเฉพาะ
+const STEPS: Record<TourRole, { t: string; d: string }[]> = {
   elder: [
     {
       t: "ยินดีต้อนรับสู่ Smart Health Hub",
@@ -38,9 +40,23 @@ const STEPS: Record<Role, { t: string; d: string }[]> = {
       d: "ตรวจสอบประวัติค่าผิดปกติ พร้อมรับข้อสรุปคำแนะนำแนวโน้มสุขภาพเบื้องต้นจาก AI ได้ในหน้าเดียว",
     },
   ],
+  appointments: [
+    {
+      t: "เพิ่มรายการนัดหมาย",
+      d: "กรอกหัวนัดหมาย วันที่ และเวลาที่ต้องการพบแพทย์ พร้อมระบุแผนกหรือสถานที่ (ถ้ามี) แล้วกดปุ่มบันทึกนัดหมาย",
+    },
+    {
+      t: "ตรวจสอบรายการที่บันทึกไว้",
+      d: "นัดหมายทั้งหมดจะแสดงในฝั่งรายการนัดหมาย พร้อม badge สถานะ เพื่อช่วยดูวันเวลาและหมายเหตุสำคัญได้ง่าย",
+    },
+    {
+      t: "อัปเดตสถานะหลังเข้ารับบริการ",
+      d: "เมื่อไปตรวจเสร็จแล้วสามารถกดทำเครื่องหมายว่าเสร็จสิ้น หรือกดยกเลิกนัดหากมีการเลื่อนวันได้ทันที",
+    },
+  ],
 };
 
-export default function Tour({ role }: { role: Role }) {
+export default function Tour({ role }: { role: TourRole }) {
   const key = `shh-tour-${role}`;
   const [mounted, setMounted] = useState(false);
   const [open, setOpen] = useState(false);
@@ -50,6 +66,7 @@ export default function Tour({ role }: { role: Role }) {
   // ตรวจสอบการ Mount ฝั่ง Client ป้องกัน SSR Hydration Mismatch บน Next.js
   useEffect(() => {
     setMounted(true);
+    setI(0);
     try {
       if (!localStorage.getItem(key)) {
         setOpen(true);
@@ -87,7 +104,10 @@ export default function Tour({ role }: { role: Role }) {
       {/* ปุ่มเปิดดูคู่มือการใช้งาน สามารถกดดูซ้ำได้ตลอดเวลา */}
       <button
         type="button"
-        onClick={() => setOpen(true)}
+        onClick={() => {
+          setI(0);
+          setOpen(true);
+        }}
         className="btn-soft ml-auto shrink-0"
         aria-label="ดูคู่มือวิธีใช้งาน"
         title="ดูวิธีใช้งาน"

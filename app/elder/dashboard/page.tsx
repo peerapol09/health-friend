@@ -180,18 +180,18 @@ export default async function ElderDashboardPage() {
       {/* แบนเนอร์ต้อนรับ (เป้าหมาย Tour #tour-elder-welcome) */}
       <div
         id="tour-elder-welcome"
-        className="rounded-3xl bg-navy p-6 text-white shadow-xl sm:p-8"
+        className="rounded-2xl bg-navy p-4 text-white shadow-lg sm:rounded-3xl sm:p-8"
       >
-        <div className="flex items-center gap-3 text-indigo-soft">
-          <HeartPulse aria-hidden className="size-6 text-indigo-300" />
-          <span className="text-sm font-semibold tracking-wide">
+        <div className="flex items-center gap-2 text-indigo-soft">
+          <HeartPulse aria-hidden className="size-4 text-indigo-300 sm:size-6" />
+          <span className="text-xs font-semibold tracking-wide sm:text-sm">
             Smart Elder Care
           </span>
         </div>
-        <h1 className="mt-2 text-2xl font-extrabold sm:text-3xl">
+        <h1 className="mt-1.5 text-lg font-extrabold sm:mt-2 sm:text-3xl">
           สวัสดี, {userName}
         </h1>
-        <p className="mt-1 text-sm text-slate-300 sm:text-base">
+        <p className="mt-1 text-xs text-slate-300 sm:text-base">
           ยินดีต้อนรับสู่ระบบติดตามสุขภาพประจำวันและตารางการทานยา
         </p>
       </div>
@@ -200,35 +200,39 @@ export default async function ElderDashboardPage() {
       <section
         id="tour-elder-stats"
         aria-label="สรุปการทานยาและนัดหมาย"
-        className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4"
+        className="grid grid-cols-2 gap-2.5 sm:gap-3 lg:grid-cols-4"
       >
         {/* 1. มื้อยาถัดไป */}
-        <div className="card flex flex-col justify-between gap-2 border-l-4 border-l-indigo !p-4">
-          <div className="flex items-center gap-2 text-xs font-bold text-muted">
-            <Clock aria-hidden className="size-4 text-indigo" />
+        <div className="card flex flex-col justify-between gap-1.5 border-l-4 border-l-indigo !p-3 sm:gap-2 sm:!p-4">
+          <div className="flex items-center gap-1.5 text-[11px] font-bold text-muted sm:text-xs">
+            <Clock aria-hidden className="size-3.5 text-indigo sm:size-4" />
             <span>มื้อยาถัดไป</span>
           </div>
           <div className="min-w-0">
-            <p className="truncate text-base font-extrabold text-navy">
+            <p className="truncate text-sm font-extrabold text-navy sm:text-base">
               {nextDose.medName}
             </p>
-            <p className="text-sm font-bold text-indigo">{nextDose.timeLabel}</p>
+            <p className="text-xs font-bold text-indigo sm:text-sm">
+              {nextDose.timeLabel}
+            </p>
           </div>
-          <p className="truncate text-xs text-muted">{nextDose.subLabel}</p>
+          <p className="truncate text-[11px] text-muted sm:text-xs">
+            {nextDose.subLabel}
+          </p>
         </div>
 
         {/* 2. สรุปจำนวนมื้อยาวันนี้ */}
-        <div className="card flex flex-col justify-between gap-2 border-l-4 border-l-ok !p-4">
-          <div className="flex items-center gap-2 text-xs font-bold text-muted">
-            <CheckCircle2 aria-hidden className="size-4 text-ok" />
+        <div className="card flex flex-col justify-between gap-1.5 border-l-4 border-l-ok !p-3 sm:gap-2 sm:!p-4">
+          <div className="flex items-center gap-1.5 text-[11px] font-bold text-muted sm:text-xs">
+            <CheckCircle2 aria-hidden className="size-3.5 text-ok sm:size-4" />
             <span>ทานแล้ววันนี้</span>
           </div>
           <div>
-            <p className="text-xl font-extrabold text-navy">
+            <p className="text-base font-extrabold text-navy sm:text-xl">
               {totalSlotsCount > 0 ? `0/${totalSlotsCount} มื้อ` : "0 มื้อ"}
             </p>
           </div>
-          <p className="truncate text-xs text-muted">
+          <p className="truncate text-[11px] text-muted sm:text-xs">
             {medications.length > 0
               ? `ตั้งเตือนไว้ ${medications.length} รายการยา`
               : "ยังไม่มีรอบเวลาที่ตั้งไว้"}
@@ -236,28 +240,30 @@ export default async function ElderDashboardPage() {
         </div>
 
         {/* 3. ยานัดพิเศษ / ก่อนอาหาร */}
-        <div className="card flex flex-col justify-between gap-2 border-l-4 border-l-warn !p-4">
-          <div className="flex items-center gap-2 text-xs font-bold text-muted">
-            <AlertCircle aria-hidden className="size-4 text-warn" />
-            <span>ยานัดพิเศษ / ก่อนอาหาร</span>
+        <div className="card flex flex-col justify-between gap-1.5 border-l-4 border-l-warn !p-3 sm:gap-2 sm:!p-4">
+          <div className="flex items-center gap-1.5 text-[11px] font-bold text-muted sm:text-xs">
+            <AlertCircle aria-hidden className="size-3.5 text-warn sm:size-4" />
+            <span className="truncate">ยานัดพิเศษ / ก่อนอาหาร</span>
           </div>
           <div className="min-w-0">
-            <p className="truncate text-base font-extrabold text-navy">
+            <p className="truncate text-sm font-extrabold text-navy sm:text-base">
               {specialMed.title}
             </p>
           </div>
-          <p className="line-clamp-2 text-xs text-muted">{specialMed.detail}</p>
+          <p className="line-clamp-2 text-[11px] text-muted sm:text-xs">
+            {specialMed.detail}
+          </p>
         </div>
 
         {/* 4. นัดหมอนัดถัดไป */}
-        <div className="card flex flex-col justify-between gap-2 border-l-4 border-l-navy !p-4">
-          <div className="flex items-center gap-2 text-xs font-bold text-muted">
-            <Calendar aria-hidden className="size-4 text-navy" />
+        <div className="card flex flex-col justify-between gap-1.5 border-l-4 border-l-navy !p-3 sm:gap-2 sm:!p-4">
+          <div className="flex items-center gap-1.5 text-[11px] font-bold text-muted sm:text-xs">
+            <Calendar aria-hidden className="size-3.5 text-navy sm:size-4" />
             <span>นัดหมอนัดถัดไป</span>
           </div>
           {appointment ? (
             <div className="min-w-0">
-              <p className="truncate text-sm font-extrabold text-navy">
+              <p className="truncate text-xs font-extrabold text-navy sm:text-sm">
                 {new Date(appointment.appointment_date).toLocaleDateString(
                   "th-TH",
                   {
@@ -266,7 +272,7 @@ export default async function ElderDashboardPage() {
                   }
                 )}
               </p>
-              <p className="truncate text-xs text-muted">
+              <p className="truncate text-[11px] text-muted sm:text-xs">
                 {appointment.hospital_name ||
                   appointment.doctor_name ||
                   "นัดหมายพบแพทย์"}
@@ -274,12 +280,14 @@ export default async function ElderDashboardPage() {
             </div>
           ) : (
             <div>
-              <p className="text-base font-extrabold text-navy">ยังไม่มีวันนัด</p>
+              <p className="text-sm font-extrabold text-navy sm:text-base">
+                ยังไม่มีวันนัด
+              </p>
             </div>
           )}
           <Link
             href="/elder/appointments"
-            className="text-xs font-bold text-indigo hover:underline"
+            className="text-[11px] font-bold text-indigo hover:underline sm:text-xs"
           >
             {appointment ? "ดูรายละเอียดนัดหมาย ➔" : "+ จัดการตารางนัดแพทย์"}
           </Link>
@@ -289,28 +297,34 @@ export default async function ElderDashboardPage() {
       {/* ปุ่มเมนูลัดหลัก 3 ปุ่ม (เป้าหมาย Tour #tour-elder-actions) */}
       <section
         id="tour-elder-actions"
-        className="grid grid-cols-1 gap-4 sm:grid-cols-3"
+        className="grid grid-cols-1 gap-3 sm:grid-cols-3 sm:gap-4"
       >
         <Link
           href="/elder/record"
-          className="card group flex flex-col items-center justify-center p-6 text-center transition hover:-translate-y-1 hover:border-indigo/40 hover:shadow-lg"
+          className="card group flex flex-col items-center justify-center p-4 text-center transition hover:-translate-y-1 hover:border-indigo/40 hover:shadow-lg sm:p-6"
         >
-          <div className="flex size-14 items-center justify-center rounded-2xl bg-indigo-soft text-indigo transition group-hover:bg-indigo group-hover:text-white">
-            <HeartPulse className="size-7" />
+          <div className="flex size-11 items-center justify-center rounded-2xl bg-indigo-soft text-indigo transition group-hover:bg-indigo group-hover:text-white sm:size-14">
+            <HeartPulse className="size-5 sm:size-7" />
           </div>
-          <h3 className="mt-4 text-lg font-bold text-navy">บันทึกสุขภาพ</h3>
-          <p className="mt-1 text-xs text-muted">ความดัน น้ำตาล น้ำหนัก</p>
+          <h3 className="mt-2.5 text-sm font-bold text-navy sm:mt-4 sm:text-lg">
+            บันทึกสุขภาพ
+          </h3>
+          <p className="mt-0.5 text-[11px] text-muted sm:mt-1 sm:text-xs">
+            ความดัน น้ำตาล น้ำหนัก
+          </p>
         </Link>
 
         <Link
           href="/caregiver/medications"
-          className="card group flex flex-col items-center justify-center p-6 text-center transition hover:-translate-y-1 hover:border-indigo/40 hover:shadow-lg"
+          className="card group flex flex-col items-center justify-center p-4 text-center transition hover:-translate-y-1 hover:border-indigo/40 hover:shadow-lg sm:p-6"
         >
-          <div className="flex size-14 items-center justify-center rounded-2xl bg-indigo-soft text-indigo transition group-hover:bg-indigo group-hover:text-white">
-            <Pill className="size-7" />
+          <div className="flex size-11 items-center justify-center rounded-2xl bg-indigo-soft text-indigo transition group-hover:bg-indigo group-hover:text-white sm:size-14">
+            <Pill className="size-5 sm:size-7" />
           </div>
-          <h3 className="mt-4 text-lg font-bold text-navy">ตารางยา/วิตามิน</h3>
-          <p className="mt-1 text-xs text-muted">
+          <h3 className="mt-2.5 text-sm font-bold text-navy sm:mt-4 sm:text-lg">
+            ตารางยา/วิตามิน
+          </h3>
+          <p className="mt-0.5 text-[11px] text-muted sm:mt-1 sm:text-xs">
             {medications.length > 0
               ? `มีตารางยา ${medications.length} รายการ`
               : "รายการยาที่ต้องทานตามเวลา"}
@@ -319,60 +333,70 @@ export default async function ElderDashboardPage() {
 
         <Link
           href="/elder/appointments"
-          className="card group flex flex-col items-center justify-center p-6 text-center transition hover:-translate-y-1 hover:border-indigo/40 hover:shadow-lg"
+          className="card group flex flex-col items-center justify-center p-4 text-center transition hover:-translate-y-1 hover:border-indigo/40 hover:shadow-lg sm:p-6"
         >
-          <div className="flex size-14 items-center justify-center rounded-2xl bg-indigo-soft text-indigo transition group-hover:bg-indigo group-hover:text-white">
-            <Calendar className="size-7" />
+          <div className="flex size-11 items-center justify-center rounded-2xl bg-indigo-soft text-indigo transition group-hover:bg-indigo group-hover:text-white sm:size-14">
+            <Calendar className="size-5 sm:size-7" />
           </div>
-          <h3 className="mt-4 text-lg font-bold text-navy">นัดหมายแพทย์</h3>
-          <p className="mt-1 text-xs text-muted">วันนัดและสถานที่พบแพทย์</p>
+          <h3 className="mt-2.5 text-sm font-bold text-navy sm:mt-4 sm:text-lg">
+            นัดหมายแพทย์
+          </h3>
+          <p className="mt-0.5 text-[11px] text-muted sm:mt-1 sm:text-xs">
+            วันนัดและสถานที่พบแพทย์
+          </p>
         </Link>
       </section>
 
       {/* รายการยาและวิตามินวันนี้ (เป้าหมาย Tour #tour-elder-meds-preview) */}
-      <section id="tour-elder-meds-preview" className="card space-y-4">
-        <div className="flex items-center justify-between border-b border-slate-100 pb-3">
+      <section id="tour-elder-meds-preview" className="card space-y-3 sm:space-y-4">
+        <div className="flex items-center justify-between border-b border-slate-100 pb-2.5 sm:pb-3">
           <div className="flex items-center gap-2">
-            <Pill className="size-5 text-indigo" />
-            <h2 className="h2 !mb-0">รายการยา / วิตามินวันนี้</h2>
+            <Pill className="size-4 text-indigo sm:size-5" />
+            <h2 className="h2 !mb-0 !text-sm sm:!text-lg">
+              รายการยา / วิตามินวันนี้
+            </h2>
           </div>
           <Link
             href="/caregiver/medications"
-            className="text-xs font-bold text-indigo hover:underline"
+            className="text-[11px] font-bold text-indigo hover:underline sm:text-xs"
           >
             จัดการตารางยา ➔
           </Link>
         </div>
 
         {medications.length > 0 ? (
-          <div className="grid gap-3 sm:grid-cols-2">
+          <div className="grid gap-2.5 sm:grid-cols-2 sm:gap-3">
             {medications.map((row) => {
               const med = parseMedRow(row);
               return (
                 <div
                   key={med.id}
-                  className="flex items-start gap-3 rounded-2xl border border-slate-100 bg-slate-50/80 p-4"
+                  className="flex items-start gap-2.5 rounded-2xl border border-slate-100 bg-slate-50/80 p-3 sm:gap-3 sm:p-4"
                 >
-                  <div className="flex size-10 shrink-0 items-center justify-center rounded-xl border border-slate-100 bg-white text-indigo shadow-sm">
-                    <Pill className="size-5" />
+                  <div className="flex size-9 shrink-0 items-center justify-center rounded-xl border border-slate-100 bg-white text-indigo shadow-sm sm:size-10">
+                    <Pill className="size-4 sm:size-5" />
                   </div>
                   <div className="min-w-0 flex-1">
-                    <h4 className="truncate font-bold text-navy">{med.name}</h4>
+                    <h4 className="truncate text-sm font-bold text-navy sm:text-base">
+                      {med.name}
+                    </h4>
                     {med.dosage && (
-                      <p className="text-xs text-muted">
+                      <p className="text-[11px] text-muted sm:text-xs">
                         ทานครั้งละ: {med.dosage}
                       </p>
                     )}
                     {med.extra && (
-                      <p className="text-xs text-muted">{med.extra}</p>
+                      <p className="text-[11px] text-muted sm:text-xs">
+                        {med.extra}
+                      </p>
                     )}
                     {med.timeSlots.length > 0 && (
-                      <div className="mt-2 flex flex-wrap items-center gap-1.5">
-                        <Clock className="size-3.5 text-indigo" />
+                      <div className="mt-1.5 flex flex-wrap items-center gap-1 sm:mt-2 sm:gap-1.5">
+                        <Clock className="size-3 text-indigo sm:size-3.5" />
                         {med.timeSlots.map((t, idx) => (
                           <span
                             key={idx}
-                            className="rounded-lg bg-indigo-soft px-2 py-0.5 text-xs font-bold text-navy"
+                            className="rounded-lg bg-indigo-soft px-1.5 py-0.5 text-[10px] font-bold text-navy sm:px-2 sm:text-xs"
                           >
                             {t} น.
                           </span>
@@ -385,8 +409,8 @@ export default async function ElderDashboardPage() {
             })}
           </div>
         ) : (
-          <div className="rounded-2xl border border-dashed border-slate-200 bg-slate-50/50 p-6 text-center">
-            <p className="text-sm font-semibold text-muted">
+          <div className="rounded-2xl border border-dashed border-slate-200 bg-slate-50/50 p-5 text-center sm:p-6">
+            <p className="text-xs font-semibold text-muted sm:text-sm">
               ยังไม่มีการตั้งค่าตารางยาหรือวิตามิน
             </p>
             <Link

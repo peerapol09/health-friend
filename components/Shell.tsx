@@ -106,21 +106,26 @@ export default function Shell({
     <div className="min-h-screen bg-slate-50 text-ink">
       {/* ==================== ส่วน Header & เมนูบนมือถือ (< xl) ==================== */}
       <header className="sticky top-0 z-30 border-b border-slate-200 bg-white/95 backdrop-blur xl:hidden">
-        <div className="flex items-center justify-between gap-3 px-4 py-3">
+        <div className="flex items-center justify-between gap-2 px-3 py-2">
           {/* โลโก้ซ้ายบน: กดแล้วกลับไปหน้า /elder/dashboard */}
           <Link
             href={homeHref}
-            className="flex items-center gap-2.5 transition hover:opacity-80"
+            className="flex min-w-0 items-center gap-2 transition hover:opacity-80"
           >
-            <span className="flex size-9 items-center justify-center rounded-xl bg-navy text-white shadow-sm">
-              <HeartPulse aria-hidden className="size-5" />
+            <span className="flex size-8 shrink-0 items-center justify-center rounded-xl bg-navy text-white shadow-sm">
+              <HeartPulse aria-hidden className="size-4" />
             </span>
-            <span className="font-bold text-navy">Smart Elder Care</span>
+            <span className="truncate whitespace-nowrap text-xs font-bold tracking-tight text-navy sm:text-sm">
+              Smart Elder Care
+            </span>
           </Link>
 
-          <div className="flex items-center gap-2">
-            <Link href="/profile" className="btn-soft !px-3 !py-1.5 !text-xs">
-              <UserCog aria-hidden className="size-4" />
+          <div className="flex shrink-0 items-center gap-1.5">
+            <Link
+              href="/profile"
+              className="inline-flex items-center gap-1 whitespace-nowrap rounded-xl border border-slate-200 bg-indigo-soft/75 px-2.5 py-1.5 text-[11px] font-bold text-navy transition hover:bg-indigo-soft"
+            >
+              <UserCog aria-hidden className="size-3.5 shrink-0" />
               <span>Edit Profile</span>
             </Link>
             <button
@@ -128,12 +133,12 @@ export default function Shell({
               onClick={() => setMobileMenuOpen((prev) => !prev)}
               aria-expanded={mobileMenuOpen}
               aria-label="เปิดหรือปิดเมนู"
-              className="inline-flex size-9 items-center justify-center rounded-xl border border-slate-200 bg-white text-navy hover:bg-slate-100"
+              className="inline-flex size-8 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-white text-navy hover:bg-slate-100"
             >
               {mobileMenuOpen ? (
-                <X aria-hidden className="size-5" />
+                <X aria-hidden className="size-4" />
               ) : (
-                <Menu aria-hidden className="size-5" />
+                <Menu aria-hidden className="size-4" />
               )}
             </button>
           </div>
@@ -142,18 +147,18 @@ export default function Shell({
         {/* แถบเมนูแนวนอนบนมือถือ (กลุ่มภาพรวม + เมนูย่อย แนวโน้ม / ผิดปกติ อยู่ติดกัน) */}
         <nav
           aria-label="เมนูหลักบนมือถือ"
-          className="flex items-center gap-1.5 overflow-x-auto border-t border-slate-100 px-4 py-2"
+          className="flex items-center gap-1 overflow-x-auto border-t border-slate-100 px-3 py-1.5"
         >
-          <div className="flex shrink-0 items-center gap-1 rounded-xl bg-slate-100/90 p-0.5">
+          <div className="flex shrink-0 items-center gap-0.5 rounded-xl bg-slate-100/90 p-0.5">
             <Link
               href="/caregiver/dashboard"
-              className={`inline-flex shrink-0 items-center gap-1.5 rounded-[10px] px-3 py-1.5 text-xs font-bold transition ${
+              className={`inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-[9px] px-2.5 py-1 text-[11px] font-bold transition ${
                 isOverviewPage
                   ? "bg-navy text-white"
                   : "text-navy hover:bg-indigo-soft/70"
               }`}
             >
-              <Activity aria-hidden className="size-3.5" />
+              <Activity aria-hidden className="size-3" />
               <span>ภาพรวม</span>
             </Link>
 
@@ -163,7 +168,7 @@ export default function Shell({
                 <Link
                   key={sub.href}
                   href={sub.href}
-                  className="inline-flex shrink-0 items-center gap-1 rounded-[10px] px-2.5 py-1.5 text-[11px] font-bold text-navy transition hover:bg-white"
+                  className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-[9px] px-2 py-1 text-[10px] font-bold text-navy transition hover:bg-white"
                 >
                   <SubIcon aria-hidden className="size-3 text-indigo" />
                   <span>{sub.label}</span>
@@ -183,13 +188,13 @@ export default function Shell({
               <Link
                 key={item.href}
                 href={item.href}
-                className={`inline-flex shrink-0 items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-bold transition ${
+                className={`inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-xl px-2.5 py-1 text-[11px] font-bold transition ${
                   isActive
                     ? "bg-navy text-white"
                     : "bg-slate-100 text-navy hover:bg-indigo-soft/70"
                 }`}
               >
-                <Icon aria-hidden className="size-3.5" />
+                <Icon aria-hidden className="size-3" />
                 <span>{item.label}</span>
               </Link>
             );
@@ -198,7 +203,7 @@ export default function Shell({
 
         {/* เมนูย่อยที่พับเปิด-ปิดได้บนมือถือ: รายชื่อสมาชิก + ปุ่มออกจากระบบ */}
         {mobileMenuOpen && (
-          <div className="border-t border-slate-200 bg-white p-4">
+          <div className="border-t border-slate-200 bg-white p-3.5">
             <p className="mb-2 text-xs font-bold text-muted">
               สมาชิกที่อยู่ในการดูแล ({managedMembers.length})
             </p>
@@ -232,7 +237,7 @@ export default function Shell({
               <p className="text-xs text-muted">ยังไม่มีสมาชิกในความดูแล</p>
             )}
 
-            <div className="mt-4 border-t border-slate-100 pt-3">
+            <div className="mt-3.5 border-t border-slate-100 pt-3">
               <button
                 type="button"
                 onClick={handleLogout}
@@ -374,8 +379,8 @@ export default function Shell({
           {children}
         </main>
 
-        {/* คอลัมน์ขวา: โปรไฟล์ผู้ใช้งาน + รายชื่อสมาชิกในความดูแล */}
-        <aside className="w-full shrink-0 space-y-5 border-t border-slate-200 bg-white p-4 sm:p-6 xl:sticky xl:top-0 xl:h-screen xl:w-80 xl:border-l xl:border-t-0">
+        {/* คอลัมน์ขวา: ซ่อนบนจอ < xl เพราะมี Edit Profile และรายชื่อสมาชิกในแถบด้านบนแล้ว */}
+        <aside className="hidden shrink-0 space-y-5 border-slate-200 bg-white p-4 sm:p-6 xl:sticky xl:top-0 xl:flex xl:h-screen xl:w-80 xl:flex-col xl:border-l">
           <div className="card !p-4">
             <div className="flex items-center gap-3">
               {showAvatarImage ? (
