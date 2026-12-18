@@ -118,7 +118,7 @@ export default function AuthForm({ mode }: { mode: "login" | "register" }) {
 
       <main className="mx-auto flex w-full max-w-xl flex-col justify-center p-5 sm:p-10">
         <h1 className="mb-1 text-3xl font-bold text-navy sm:text-4xl lg:hidden">
-          Smart Elder Care
+          Health Friend
         </h1>
         <p className="mb-6 text-xl font-bold sm:text-2xl">
           {mode === "login" ? "เข้าสู่ระบบ" : "สมัครสมาชิกใหม่"}

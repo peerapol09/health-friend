@@ -13,8 +13,8 @@ const font = Noto_Sans_Thai({
 // ข้อมูลหลักของแอป (Metadata) ปรับให้เหมาะกับทุกเพศทุกวัยในรูปแบบ Smart Health Hub
 export const metadata: Metadata = {
   title: {
-    default: "Smart Health Hub",
-    template: "%s | Smart Health Hub",
+    default: "Health Friend",
+    template: "%s | Health Friend",
   },
   description:
     "แพลตฟอร์มบันทึกสุขภาพ ตารางยา/วิตามิน นัดหมายแพทย์ และดูแลสุขภาพร่วมกันได้ทุกเพศทุกวัย",

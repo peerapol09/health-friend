@@ -116,7 +116,7 @@ export default function Shell({
               <HeartPulse aria-hidden className="size-4" />
             </span>
             <span className="truncate whitespace-nowrap text-xs font-bold tracking-tight text-navy sm:text-sm">
-              Smart Elder Care
+              Health Friend
             </span>
           </Link>
 
@@ -266,7 +266,7 @@ export default function Shell({
                 <HeartPulse aria-hidden className="size-5" />
               </span>
               <div>
-                <p className="font-bold text-navy">Smart Elder Care</p>
+                <p className="font-bold text-navy">Health Friend</p>
                 <p className="text-xs text-muted">ระบบดูแลสุขภาพ</p>
               </div>
             </Link>

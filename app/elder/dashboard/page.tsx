@@ -185,7 +185,7 @@ export default async function ElderDashboardPage() {
         <div className="flex items-center gap-2 text-indigo-soft">
           <HeartPulse aria-hidden className="size-4 text-indigo-300 sm:size-6" />
           <span className="text-xs font-semibold tracking-wide sm:text-sm">
-            Smart Elder Care
+            Health Friend
           </span>
         </div>
         <h1 className="mt-1.5 text-lg font-extrabold sm:mt-2 sm:text-3xl">
